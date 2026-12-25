@@ -92,6 +92,13 @@ def run(cmd, timeout: float = 5.0):
 
 
 def local_ip() -> str:
+    # Сначала берём IP интерфейса с лучшим маршрутом по умолчанию: иначе при
+    # включённом VPN/акселераторе (tun-адаптер) можно получить адрес туннеля.
+    rc, out = run(["route", "print", "-4"], timeout=10)
+    if rc == 0:
+        best = _best_default_route(out)
+        if best and best[1]:
+            return best[1]
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     try:
         s.connect(("8.8.8.8", 80))
@@ -112,8 +119,46 @@ def local_hostname() -> str:
         return "unknown"
 
 
+def _best_default_route(out: str) -> tuple[str, str, int] | None:
+    """Возвращает (шлюз, IP интерфейса, метрика) лучшего маршрута 0.0.0.0/0 из `route print -4`.
+
+    Нужно, когда на ПК подняты VPN/туннельные адаптеры (Radmin VPN, INCY, Tailscale
+    и т. п.): ipconfig перечисляет их первыми, и первый найденный шлюз может
+    оказаться шлюзом VPN, а не реальным шлюзом локальной сети.
+    """
+    ip_re = r"(?:\d{1,3}\.){3}\d{1,3}"
+    best: tuple[str, str, int] | None = None
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) < 4 or parts[0] != "0.0.0.0" or parts[1] != "0.0.0.0":
+            continue
+        gw = parts[2]
+        if gw == "0.0.0.0" or not re.fullmatch(ip_re, gw):
+            continue
+        iface = parts[3] if parts[3] != "0.0.0.0" and re.fullmatch(ip_re, parts[3]) else ""
+        metric = 10 ** 9
+        for token in reversed(parts[3:]):
+            if token.isdigit():
+                metric = int(token)
+                break
+        if best is None or metric < best[2]:
+            best = (gw, iface, metric)
+    return best
+
+
+def _gateway_from_route_table(out: str) -> str | None:
+    """Выбирает IPv4-шлюз по умолчанию с наименьшей метрикой из `route print -4`."""
+    best = _best_default_route(out)
+    return best[0] if best else None
+
+
 def default_gateway() -> str | None:
-    """Ищет IPv4-шлюз по умолчанию в выводе ipconfig / route."""
+    """Ищет IPv4-шлюз по умолчанию: таблица маршрутизации (мин. метрика), затем ipconfig."""
+    rc, out = run(["route", "print", "-4"], timeout=10)
+    if rc == 0:
+        gw = _gateway_from_route_table(out)
+        if gw:
+            return gw
     rc, out = run(["ipconfig"], timeout=10)
     if rc == 0:
         for line in out.splitlines():
@@ -123,13 +168,6 @@ def default_gateway() -> str | None:
                 for ip in ips:
                     if ip != "0.0.0.0":
                         return ip
-    rc, out = run(["route", "print", "-4"], timeout=10)
-    if rc == 0:
-        for line in out.splitlines():
-            parts = line.split()
-            if len(parts) >= 3 and parts[0] == "0.0.0.0":
-                if re.fullmatch(r"(?:\d{1,3}\.){3}\d{1,3}", parts[2]):
-                    return parts[2]
     return None
 
 

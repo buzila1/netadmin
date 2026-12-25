@@ -117,6 +117,23 @@ class TestUtil(unittest.TestCase):
         gw = util.default_gateway()
         self.assertTrue(gw is None or util.re.fullmatch(r"(?:\d{1,3}\.){3}\d{1,3}", gw))
 
+    def test_gateway_from_route_table_prefers_lowest_metric(self):
+        table = (
+            "===========================================================================\n"
+            "IPv4 Route Table\n"
+            "===========================================================================\n"
+            "Active Routes:\n"
+            "Network Destination        Netmask          Gateway       Interface  Metric\n"
+            "          0.0.0.0          0.0.0.0         26.0.0.1   26.159.169.100   9257\n"
+            "          0.0.0.0          0.0.0.0      192.168.1.1      192.168.1.6     35\n"
+            "          0.0.0.0          0.0.0.0         26.0.0.1                       9256\n"
+            "        192.168.1.0    255.255.255.0         On-link       192.168.1.6    291\n"
+        )
+        self.assertEqual(util._gateway_from_route_table(table), "192.168.1.1")
+        self.assertEqual(util._best_default_route(table), ("192.168.1.1", "192.168.1.6", 35))
+        self.assertIsNone(util._gateway_from_route_table(""))
+        self.assertIsNone(util._best_default_route("  0.0.0.0  0.0.0.0  0.0.0.0  10.0.0.2  1\n"))
+
 
 class TestReport(unittest.TestCase):
     def test_page_and_cards(self):

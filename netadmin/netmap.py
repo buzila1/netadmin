@@ -184,13 +184,22 @@ def scan(cidr: str, gateway: str | None = None, community: str | None = None,
         except Exception:  # noqa: BLE001
             names_by_ip = {}
 
+    own_ip = util.local_ip()
     hosts = []
+    skipped = []
     for item in sorted(alive, key=lambda h: tuple(int(x) for x in h["ip"].split("."))):
         ip = item["ip"]
         mac = arp.get(ip, "")
+        is_gw = bool(gateway and ip == gateway)
+        if not mac and not is_gw and ip != own_ip:
+            # Пинг ответил, но в ARP для этого IP записи нет: ответ пришёл не из
+            # локального сегмента (его перехватил VPN/акселератор/прокси). Такой
+            # адрес не считаем реальным устройством, иначе карта обрастает
+            # «призраками» с одинаковым набором «открытых» портов.
+            skipped.append(ip)
+            continue
         vendor = vendor_of(mac)
         ports = ports_by_ip.get(ip, [])
-        is_gw = bool(gateway and ip == gateway)
         role = classify(ip, ports, vendor, is_gw)
         name = names_by_ip.get(ip) or ("gateway" if is_gw else _host_name(ip, role))
         hosts.append({
@@ -204,6 +213,7 @@ def scan(cidr: str, gateway: str | None = None, community: str | None = None,
         "generated": util.now_iso(),
         "source": "scan",
         "hosts": hosts,
+        "skipped": skipped,
     }
 
 

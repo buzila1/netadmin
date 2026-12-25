@@ -1,7 +1,6 @@
 __pycache__/
 *.pyc
 out/
-out_check/
-out_scan/
+out_*/
 data/
 test_out.txt

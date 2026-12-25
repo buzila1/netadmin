@@ -348,6 +348,14 @@ def cmd_map(args) -> int:
         if not inv["hosts"]:
             print(util.warn("Активных хостов не найдено. Проверьте диапазон, права и брандмауэр; "
                             "для демонстрации используйте --demo."))
+        skipped = inv.get("skipped") or []
+        if skipped:
+            sample = ", ".join(skipped[:8]) + (" …" if len(skipped) > 8 else "")
+            print(util.warn(
+                f"Пропущено адресов: {len(skipped)} — пинг отвечает, но в ARP нет MAC, "
+                f"значит ответ перехвачен VPN/акселератором или прокси ({sample}). "
+                "Для точной карты отключите VPN/акселератор и повторите сканирование."
+            ))
     netmap.print_inventory(inv)
     paths = netmap.save_artifacts(inv, args.out)
     print()
