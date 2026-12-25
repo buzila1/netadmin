@@ -1,0 +1,12 @@
+{
+  "org": "ООО «Учебный центр»",
+  "workplace": "АРМ-01, бухгалтерия",
+  "inventory_no": "INV-2026-014",
+  "room": "каб. 101",
+  "user": "Иванов И. И.",
+  "responsible": "Петров П. П., инженер по КС",
+  "monitor": "Dell P2422H, S/N CN0DEMO123",
+  "peripherals": "Клавиатура Logitech K120, мышь Logitech M90, МФУ HP LaserJet M428fdn, ИБП Ippon 650",
+  "date": "2026-12-20",
+  "notes": "Пример сохранённого профиля для команды: python netadmin.py passport --json examples/workplaces.json --auto"
+}

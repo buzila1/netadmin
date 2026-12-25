@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NetAdmin — скачать (практические задания 4–9)</title>
+<meta name="description" content="NetAdmin — программа для практических заданий 4–9 по сетям и СКС. Скачать портативную версию для Windows без Python.">
+<style>
+  :root {
+    --bg: #eef3fb;
+    --card: #ffffff;
+    --text: #17223b;
+    --muted: #5b6b85;
+    --line: #dbe4f0;
+    --brand: #2563eb;
+    --brand2: #7c3aed;
+    --ok: #0f7b4f;
+    --ok-bg: #e6f6ee;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, #e8f0fd 0%, var(--bg) 260px);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { display: flex; gap: 14px; align-items: center; margin-bottom: 22px; }
+  .logo {
+    flex: 0 0 auto; width: 58px; height: 58px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--brand), var(--brand2));
+    color: #fff; display: grid; place-items: center;
+    font-weight: 800; font-size: 15px; letter-spacing: .5px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, .3);
+  }
+  h1 { font-size: 26px; line-height: 1.2; margin: 0 0 4px; }
+  .sub { color: var(--muted); font-size: 15px; margin: 0; }
+  h2 { font-size: 20px; margin: 30px 0 12px; }
+  p { margin: 0 0 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(23, 34, 59, .05);
+  }
+  .dl { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .dl-text { flex: 1 1 300px; min-width: 0; }
+  .dl-title { font-weight: 700; font-size: 17px; margin-bottom: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .badge {
+    font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px;
+    background: var(--ok-bg); color: var(--ok); white-space: nowrap;
+  }
+  .badge.gray { background: #eef2f8; color: var(--muted); }
+  .dl-desc { color: var(--muted); font-size: 14px; margin: 0; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 46px; padding: 10px 20px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--brand), var(--brand2));
+    color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, .28); white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn.ghost {
+    background: #fff; color: var(--brand); border: 1px solid #c7d7f5; box-shadow: none;
+  }
+  .steps { counter-reset: s; list-style: none; margin: 0; padding: 0; }
+  .steps li {
+    position: relative; padding: 0 0 14px 42px; margin: 0;
+  }
+  .steps li:last-child { padding-bottom: 0; }
+  .steps li::before {
+    counter-increment: s; content: counter(s);
+    position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+    background: #e7efff; color: var(--brand); font-weight: 800; font-size: 14px;
+    display: grid; place-items: center;
+  }
+  code, .cmd {
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 13.5px; background: #f1f5fb; border: 1px solid var(--line);
+    border-radius: 6px; padding: 1px 6px;
+  }
+  .cmd { display: inline-block; margin: 3px 4px 3px 0; padding: 3px 8px; }
+  .note {
+    background: #fff8e6; border: 1px solid #f2dfae; color: #6b4e05;
+    border-radius: 14px; padding: 12px 14px; font-size: 14px;
+  }
+  .ok { color: var(--ok); font-weight: 700; }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin-bottom: 6px; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+  footer a { color: var(--brand); }
+  @media (max-width: 480px) {
+    h1 { font-size: 22px; }
+    .btn { width: 100%; }
+    .dl { gap: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">NET<br>ADMIN</div>
+    <div>
+      <h1>NetAdmin — задания 4–9</h1>
+      <p class="sub">Сети и СКС: мониторинг, SNMP, карта сети, трафик, паспорт рабочего места, кабельный журнал</p>
+    </div>
+  </header>
+
+  <h2 style="margin-top: 0">Скачать</h2>
+
+  <div class="card">
+    <div class="dl">
+      <div class="dl-text">
+        <div class="dl-title">Для Windows без Python <span class="badge">Рекомендуется</span></div>
+        <p class="dl-desc">Портативная сборка <code>netadmin-portable.zip</code> (~13 МБ): внутри уже Python 3.12, устанавливать ничего не нужно. Распаковать и запустить <code>netadmin.cmd</code>.</p>
+      </div>
+      <a class="btn" href="dist/netadmin-portable.zip" download>⬇ Скачать portable.zip</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dl">
+      <div class="dl-text">
+        <div class="dl-title">Одним файлом <span class="badge gray">Нужен Python 3.10+</span></div>
+        <p class="dl-desc"><code>netadmin.pyz</code> (~76 КБ): один файл, ничего распаковывать не нужно. Запуск: <code>python netadmin.pyz menu</code>.</p>
+      </div>
+      <a class="btn ghost" href="dist/netadmin.pyz" download>⬇ Скачать .pyz</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="dl">
+      <div class="dl-text">
+        <div class="dl-title">Исходники и тесты <span class="badge gray">Для Python</span></div>
+        <p class="dl-desc"><code>netadmin-source.zip</code> (~90 КБ): код, примеры, 48 автотестов, сборщик. Запуск: <code>python netadmin.py demo</code>.</p>
+      </div>
+      <a class="btn ghost" href="dist/netadmin-source.zip" download>⬇ Скачать исходники</a>
+    </div>
+  </div>
+
+  <h2>Как запустить на другом компьютере</h2>
+  <div class="card">
+    <ol class="steps">
+      <li>Скачайте <b>netadmin-portable.zip</b> и распакуйте в любую папку (например, <code>D:\netadmin</code>): правый клик по архиву → «Извлечь всё…».</li>
+      <li>Откройте папку <code>netadmin-portable</code> и дважды кликните по <b>netadmin.cmd</b> — откроется меню. Пункты <b>4–9</b> — задания, <b>D</b> — демонстрация всех заданий сразу, <b>0</b> — выход.</li>
+      <li>Нужен оконный интерфейс? Запустите <span class="cmd">netadmin.cmd gui</span> или из командной строки в папке программы: <span class="cmd">netadmin.cmd demo</span> <span class="cmd">netadmin.cmd --help</span></li>
+      <li>Готово: отчёты (HTML, DOCX, CSV, JSON, SVG) появятся в папке <code>out</code> рядом с программой. Откройте <code>out\index.html</code> — там ссылки на все отчёты.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="note">
+      💡 Если Windows покажет предупреждение SmartScreen («Система Windows защитила ваш компьютер») — нажмите «Подробнее» → «Выполнить в любом случае». Программа не требует прав администратора; для реального сканирования сети нужен доступ к ICMP (ping) и UDP/161 (SNMP). Для проверки без оборудования используйте <code>demo</code>, <code>--demo</code>, <code>--simulate</code>, <code>--local</code>.
+    </div>
+  </div>
+
+  <h2>Что умеет</h2>
+  <div class="card">
+    <ul class="plain">
+      <li><b>4. Мониторинг сети</b> — <code>monitor</code>: ICMP/TCP/HTTP-проверки, доступность, потери, RTT, джиттер, история в SQLite.</li>
+      <li><b>5. Метрики SNMP</b> — <code>snmp</code>: GET/GETNEXT/GETBULK (v2c), система и таблица интерфейсов, имитатор агента.</li>
+      <li><b>6. Карта сети</b> — <code>map</code>: ping/ARP/OUI, порты, классификация устройств, SVG-карта.</li>
+      <li><b>7. Учёт трафика</b> — <code>traffic</code>: счётчики, скорость и загрузка интерфейсов, графики.</li>
+      <li><b>8. Паспорт рабочего места</b> — <code>passport</code>: автосбор сведений об АРМ, HTML + DOCX + JSON.</li>
+      <li><b>9. Кабельный журнал</b> — <code>cable</code>: учёт кабелей в SQLite, фильтры, экспорт HTML/DOCX/CSV.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>Тренажёр к экзамену по СКС: <a href="https://buzila1.github.io/sks-exam/">buzila1.github.io/sks-exam</a></p>
+  </footer>
+</div>
+</body>
+</html>
